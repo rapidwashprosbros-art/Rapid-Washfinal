@@ -1,0 +1,229 @@
+/* ============================================================
+   Rapid Wash — styles.css
+   Supplements Tailwind CDN with brand tokens + custom rules.
+   No build step needed.
+   ============================================================ */
+
+/* ----------------------------------------------------------
+   Google Fonts (loaded here AND in <head> as a fallback)
+   ---------------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap');
+
+/* ----------------------------------------------------------
+   Brand token overrides applied to Tailwind's CDN config
+   (see tailwind.config in index.html)
+   ---------------------------------------------------------- */
+:root {
+  --color-primary:    199 89% 48%;   /* hsl(199, 89%, 48%) bright sky-blue */
+  --color-secondary:  222 47% 11%;   /* hsl(222, 47%, 11%) dark navy       */
+  --color-muted-fg:   215 16% 47%;
+}
+
+/* ----------------------------------------------------------
+   Base
+   ---------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  color: hsl(var(--color-secondary));
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ----------------------------------------------------------
+   Sticky header
+   ---------------------------------------------------------- */
+#site-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 50;
+  background: #fff;
+  padding: 1.25rem 0;
+  transition: box-shadow 0.25s, padding 0.25s;
+}
+#site-header.scrolled {
+  box-shadow: 0 2px 16px rgba(0,0,0,.09);
+  padding: 0.75rem 0;
+}
+
+/* ----------------------------------------------------------
+   Mobile menu
+   ---------------------------------------------------------- */
+#mobile-menu {
+  position: fixed;
+  inset: 0;
+  background: #fff;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  padding: 6rem 1.5rem 2rem;
+  transform: translateY(-100%);
+  transition: transform 0.3s ease;
+  box-shadow: 0 10px 40px rgba(0,0,0,.15);
+}
+#mobile-menu.menu-open   { transform: translateY(0); }
+#mobile-menu.menu-hidden { transform: translateY(-100%); }
+
+/* ----------------------------------------------------------
+   Anchor offset — keeps sticky header from overlapping sections
+   ---------------------------------------------------------- */
+section[id], #quote {
+  scroll-margin-top: 80px;
+}
+
+/* ----------------------------------------------------------
+   Reveal / scroll animations  (replaces Framer Motion)
+   ---------------------------------------------------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.reveal-scale.revealed {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Stagger delays for grid children */
+.stagger > *:nth-child(1) { transition-delay: 0s;    }
+.stagger > *:nth-child(2) { transition-delay: 0.07s; }
+.stagger > *:nth-child(3) { transition-delay: 0.14s; }
+.stagger > *:nth-child(4) { transition-delay: 0.21s; }
+.stagger > *:nth-child(5) { transition-delay: 0.28s; }
+.stagger > *:nth-child(6) { transition-delay: 0.35s; }
+.stagger > *:nth-child(7) { transition-delay: 0.42s; }
+.stagger > *:nth-child(8) { transition-delay: 0.49s; }
+
+/* ----------------------------------------------------------
+   Hero entrance (immediate — no IntersectionObserver)
+   ---------------------------------------------------------- */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(32px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes floatIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-text  { animation: slideUp    0.7s ease forwards; }
+.hero-image { animation: slideRight 0.8s 0.2s ease both; }
+.hero-badge { animation: floatIn    0.5s 0.8s ease both; opacity: 0; }
+
+/* Sequential stagger on hero text children */
+.hero-text > *:nth-child(1) { animation-delay: 0s;    }
+.hero-text > *:nth-child(2) { animation-delay: 0.1s;  }
+.hero-text > *:nth-child(3) { animation-delay: 0.18s; }
+.hero-text > *:nth-child(4) { animation-delay: 0.25s; }
+.hero-text > *:nth-child(5) { animation-delay: 0.32s; }
+
+/* ----------------------------------------------------------
+   Before/After — uniform image height
+   ---------------------------------------------------------- */
+.ba-image-wrap {
+  position: relative;
+  height: 260px;         /* fixed height, same for every pair */
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+@media (min-width: 768px) {
+  .ba-image-wrap { height: 320px; }
+}
+.ba-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+.ba-image-wrap:hover img { transform: scale(1.05); }
+
+/* ----------------------------------------------------------
+   Recent Projects grid — uniform aspect ratio
+   ---------------------------------------------------------- */
+.project-thumb {
+  aspect-ratio: 1 / 1;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  box-shadow: 0 1px 6px rgba(0,0,0,.08);
+}
+.project-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.project-thumb:hover img { transform: scale(1.1); }
+
+/* ----------------------------------------------------------
+   Services grid item hover
+   ---------------------------------------------------------- */
+.service-card {
+  transition: background 0.2s, border-color 0.2s;
+}
+.service-card:hover {
+  background: rgba(255,255,255,.15);
+  border-color: rgba(56,189,248,.5);
+}
+.service-card:hover .service-icon {
+  transform: scale(1.1);
+}
+.service-icon { transition: transform 0.2s; }
+
+/* ----------------------------------------------------------
+   Form input focus ring
+   ---------------------------------------------------------- */
+.form-input:focus {
+  outline: none;
+  border-color: hsl(199, 89%, 48%);
+  box-shadow: 0 0 0 3px hsla(199, 89%, 48%, 0.18);
+}
+
+/* ----------------------------------------------------------
+   Utility: gradient text
+   ---------------------------------------------------------- */
+.gradient-text {
+  background: linear-gradient(90deg, hsl(199,89%,48%), #60c8f8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ----------------------------------------------------------
+   Button hover lift
+   ---------------------------------------------------------- */
+.btn-lift {
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.btn-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,.15);
+}
+
+/* ----------------------------------------------------------
+   Why-choose card hover
+   ---------------------------------------------------------- */
+.why-card {
+  transition: box-shadow 0.2s;
+}
+.why-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,.1); }
+
+/* ----------------------------------------------------------
+   Star SVG inline (replaces lucide <Star>)
+   ---------------------------------------------------------- */
+.star { display: inline-block; }

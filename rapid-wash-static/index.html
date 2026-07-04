@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rapid Wash — Professional Pressure Washing | Smith County, TN</title>
+  <meta name="description" content="Professional residential & commercial pressure washing in Smith County, TN. Free quotes, 5-star rated, 100% satisfaction focused. Call (629) 301-1813." />
+
+  <!-- Preconnect for fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CDN (v3) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary:   { DEFAULT: 'hsl(199,89%,48%)',  foreground: '#ffffff' },
+            secondary: { DEFAULT: 'hsl(222,47%,11%)',  foreground: '#ffffff' },
+            muted:     { DEFAULT: 'hsl(210,40%,96%)',  foreground: 'hsl(215,16%,47%)' },
+          },
+          fontFamily: { sans: ['Outfit', 'sans-serif'] },
+          container:  { center: true, padding: { DEFAULT: '1rem', md: '1.5rem' } },
+        },
+      },
+    };
+  </script>
+
+  <!-- Custom styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="min-h-screen bg-white font-sans text-secondary antialiased">
+
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+<header id="site-header">
+  <div class="container mx-auto px-4 md:px-6 flex items-center justify-between">
+
+    <!-- Logo -->
+    <a href="#" class="flex items-center gap-2 z-50" aria-label="Rapid Wash home">
+      <img src="images/logo.png" alt="Rapid Wash" class="h-10 md:h-12 object-contain" />
+    </a>
+
+    <!-- Desktop nav -->
+    <nav class="hidden md:flex items-center gap-8 font-semibold" aria-label="Main navigation">
+      <a href="#services"  class="text-secondary hover:text-primary transition-colors">Services</a>
+      <a href="#portfolio" class="text-secondary hover:text-primary transition-colors">Our Work</a>
+      <a href="#reviews"   class="text-secondary hover:text-primary transition-colors">Reviews</a>
+    </nav>
+
+    <!-- Desktop CTA -->
+    <div class="hidden md:flex items-center gap-6">
+      <a href="tel:6293011813" class="flex items-center gap-2 text-secondary font-semibold hover:text-primary transition-colors">
+        <!-- phone icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 13.4 19.79 19.79 0 0 1 1.07 4.77a2 2 0 0 1 1.99-2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 10.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>(629) 301-1813</span>
+      </a>
+      <a href="#quote" class="bg-primary text-white px-6 py-2.5 rounded-full font-bold hover:bg-primary/90 transition-colors shadow-sm btn-lift">
+        Get a Quote
+      </a>
+    </div>
+
+    <!-- Mobile hamburger -->
+    <button id="menu-btn" class="md:hidden z-50 text-secondary p-2 -mr-2" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <!-- hamburger icon -->
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="menu-hidden md:hidden" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <!-- Close button -->
+    <button id="menu-close" class="absolute top-5 right-4 p-2 text-secondary" aria-label="Close menu">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+
+    <nav class="flex flex-col gap-6 text-xl font-semibold mb-10" aria-label="Mobile navigation">
+      <a href="#services"  class="mobile-link text-secondary hover:text-primary transition-colors">Services</a>
+      <a href="#portfolio" class="mobile-link text-secondary hover:text-primary transition-colors">Our Work</a>
+      <a href="#reviews"   class="mobile-link text-secondary hover:text-primary transition-colors">Reviews</a>
+    </nav>
+
+    <div class="flex flex-col gap-4 mt-auto">
+      <a href="tel:6293011813" class="mobile-link flex items-center justify-center gap-2 text-secondary font-bold text-lg py-4 bg-slate-100 rounded-xl">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 13.4 19.79 19.79 0 0 1 1.07 4.77a2 2 0 0 1 1.99-2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 10.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        (629) 301-1813
+      </a>
+      <a href="#quote" class="mobile-link bg-primary text-white text-center px-6 py-4 rounded-xl font-bold text-lg hover:bg-primary/90 transition-colors">
+        Get a Free Quote
+      </a>
+    </div>
+  </div>
+</header>
+
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<main>
+<section class="relative pt-32 pb-16 md:pt-40 md:pb-24 overflow-hidden bg-white">
+  <div class="container mx-auto px-4 md:px-6">
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+
+      <!-- Left — text -->
+      <div class="max-w-2xl hero-text">
+
+        <div>
+          <span class="inline-flex items-center gap-1.5 bg-primary/10 text-primary px-4 py-2 rounded-full font-semibold text-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            Serving Smith County, TN &amp; Surrounding Areas
+          </span>
+        </div>
+
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-secondary leading-tight mt-6 mb-6 tracking-tight">
+          Restore Your Property's<br class="hidden md:block" />
+          <span class="gradient-text">Curb Appeal</span>
+        </h1>
+
+        <p class="text-lg md:text-xl text-muted-foreground mb-8 max-w-xl leading-relaxed">
+          Professional residential &amp; commercial pressure washing — we make your property look brand new without the damage.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4 mb-10">
+          <a href="#quote" class="inline-flex justify-center items-center bg-primary text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-primary/90 transition-colors shadow-lg btn-lift">
+            Get My Free Quote
+          </a>
+          <a href="sms:6293011813" class="inline-flex justify-center items-center gap-2 bg-white text-secondary border-2 border-slate-200 px-8 py-4 rounded-xl font-bold text-lg hover:border-primary/40 hover:bg-slate-50 transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Text Us Now
+          </a>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <div class="flex -space-x-3" aria-hidden="true">
+            <div class="w-10 h-10 rounded-full border-2 border-white flex items-center justify-center text-white font-bold text-xs shadow-sm" style="background:linear-gradient(135deg,hsl(222,47%,20%),hsl(199,89%,40%))">A</div>
+            <div class="w-10 h-10 rounded-full border-2 border-white flex items-center justify-center text-white font-bold text-xs shadow-sm" style="background:linear-gradient(135deg,hsl(222,47%,30%),hsl(199,89%,50%))">B</div>
+            <div class="w-10 h-10 rounded-full border-2 border-white flex items-center justify-center text-white font-bold text-xs shadow-sm" style="background:linear-gradient(135deg,hsl(222,47%,40%),hsl(199,89%,60%))">C</div>
+            <div class="w-10 h-10 rounded-full border-2 border-white flex items-center justify-center text-white font-bold text-xs shadow-sm" style="background:linear-gradient(135deg,hsl(222,47%,50%),hsl(199,89%,65%))">D</div>
+            <div class="w-10 h-10 rounded-full border-2 border-white flex items-center justify-center text-white font-bold text-xs shadow-sm" style="background:linear-gradient(135deg,hsl(222,47%,55%),hsl(199,89%,70%))">E</div>
+          </div>
+          <p class="text-sm font-semibold text-secondary">Trusted by local<br />homeowners</p>
+        </div>
+
+      </div><!-- /hero-text -->
+
+      <!-- Right — image -->
+      <div class="relative hero-image">
+        <!-- Background glow -->
+        <div class="absolute inset-0 bg-primary/20 blur-[80px] rounded-full -translate-x-10 translate-y-10 -z-10" aria-hidden="true"></div>
+
+        <div class="relative rounded-2xl overflow-hidden shadow-2xl" style="aspect-ratio:4/3;">
+          <img
+            src="images/hero.jpg"
+            alt="Rapid Wash technician pressure washing a driveway"
+            class="w-full h-full object-cover"
+            loading="eager"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" aria-hidden="true"></div>
+        </div>
+
+        <!-- Floating badge -->
+        <div class="hero-badge absolute -bottom-6 -left-4 md:bottom-8 md:-left-12 bg-white p-4 rounded-xl shadow-xl flex items-center gap-4 max-w-[240px]">
+          <div class="bg-green-100 p-2 rounded-full text-green-600" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+          </div>
+          <div>
+            <p class="font-bold text-secondary leading-tight">100% Guaranteed</p>
+            <p class="text-xs text-muted-foreground font-medium">Satisfaction Focused</p>
+          </div>
+        </div>
+      </div><!-- /hero-image -->
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     QUOTE FORM
+     ============================================================ -->
+<section id="quote" class="py-20 md:py-24 bg-secondary">
+  <div class="container mx-auto px-4 md:px-6">
+    <div class="max-w-2xl mx-auto reveal">
+
+      <div class="bg-white rounded-3xl p-8 md:p-12 shadow-2xl">
+
+        <!-- Success state (hidden by default) -->
+        <div id="form-success" class="text-center py-10" style="display:none;">
+          <div class="mx-auto w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-6">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-green-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+          </div>
+          <h3 class="text-3xl font-bold text-secondary mb-4">Quote Request Sent!</h3>
+          <p class="text-muted-foreground text-lg mb-8">
+            Thanks for reaching out. We'll be in touch shortly to discuss your free estimate.
+          </p>
+          <button id="send-another" class="text-primary font-semibold hover:underline">
+            Send Another Request
+          </button>
+        </div>
+
+        <!-- Form wrapper -->
+        <div id="form-wrapper">
+          <div class="text-center mb-10">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-secondary mb-4">Get Your Quote Fast</h2>
+            <p class="text-muted-foreground text-lg">Fill out the form below and we'll get back to you with a free, no-obligation estimate.</p>
+          </div>
+
+          <form id="quote-form" novalidate class="space-y-6">
+
+            <div class="grid md:grid-cols-2 gap-6">
+              <!-- Full Name -->
+              <div class="space-y-2">
+                <label for="fullName" class="text-sm font-bold text-secondary">Full Name <span aria-hidden="true">*</span></label>
+                <input
+                  type="text"
+                  id="fullName"
+                  name="fullName"
+                  required
+                  aria-required="true"
+                  aria-describedby="fullName-error"
+                  class="form-input w-full px-4 py-3 rounded-xl border border-slate-200 transition-all"
+                  placeholder="John Doe"
+                />
+                <p id="fullName-error" class="field-error text-red-500 text-sm mt-1" role="alert" aria-live="polite"></p>
+              </div>
+
+              <!-- Phone -->
+              <div class="space-y-2">
+                <label for="phone" class="text-sm font-bold text-secondary">Phone Number <span aria-hidden="true">*</span></label>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  required
+                  aria-required="true"
+                  aria-describedby="phone-error"
+                  class="form-input w-full px-4 py-3 rounded-xl border border-slate-200 transition-all"
+                  placeholder="(629) 555-0100"
+                />
+                <p id="phone-error" class="field-error text-red-500 text-sm mt-1" role="alert" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+              <!-- Email -->
+              <div class="space-y-2">
+                <label for="email" class="text-sm font-bold text-secondary">Email Address <span class="font-normal text-muted-foreground text-xs">(optional)</span></label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  aria-describedby="email-error"
+                  class="form-input w-full px-4 py-3 rounded-xl border border-slate-200 transition-all"
+                  placeholder="john@example.com"
+                />
+                <p id="email-error" class="field-error text-red-500 text-sm mt-1" role="alert" aria-live="polite"></p>
+              </div>
+
+              <!-- Service -->
+              <div class="space-y-2">
+                <label for="serviceNeeded" class="text-sm font-bold text-secondary">Service Needed <span aria-hidden="true">*</span></label>
+                <select
+                  id="serviceNeeded"
+                  name="serviceNeeded"
+                  required
+                  aria-required="true"
+                  aria-describedby="serviceNeeded-error"
+                  class="form-input w-full px-4 py-3 rounded-xl border border-slate-200 transition-all bg-white"
+                >
+                  <option value="">Select a service…</option>
+                  <option value="Pressure Washing">Pressure Washing</option>
+                  <option value="Soft Washing">Soft Washing</option>
+                  <option value="Window Cleaning">Window Cleaning</option>
+                  <option value="Sidewalks">Sidewalks</option>
+                  <option value="Patios">Patios</option>
+                  <option value="Fences">Fences</option>
+                  <option value="Gutters">Gutters</option>
+                  <option value="Driveways">Driveways</option>
+                </select>
+                <p id="serviceNeeded-error" class="field-error text-red-500 text-sm mt-1" role="alert" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <!-- Address -->
+            <div class="space-y-2">
+              <label for="propertyAddress" class="text-sm font-bold text-secondary">Property Address <span class="font-normal text-muted-foreground text-xs">(optional)</span></label>
+              <input
+                type="text"
+                id="propertyAddress"
+                name="propertyAddress"
+                class="form-input w-full px-4 py-3 rounded-xl border border-slate-200 transition-all"
+                placeholder="123 Main St, Carthage, TN"
+              />
+            </div>
+
+            <!-- Details -->
+            <div class="space-y-2">
+              <label for="additionalDetails" class="text-sm font-bold text-secondary">Additional Details <span class="font-normal text-muted-foreground text-xs">(optional)</span></label>
+              <textarea
+                id="additionalDetails"
+                name="additionalDetails"
+                rows="4"
+                class="form-input w-full px-4 py-3 rounded-xl border border-slate-200 transition-all resize-none"
+                placeholder="Tell us a bit more about what you need done…"
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full bg-primary text-white py-4 rounded-xl font-bold text-lg hover:bg-primary/90 transition-colors shadow-md disabled:opacity-70 flex items-center justify-center gap-2 btn-lift"
+            >
+              Get My Free Quote
+            </button>
+          </form>
+
+          <div class="mt-8 pt-6 border-t border-slate-100 text-center">
+            <a href="sms:6293011813" class="inline-flex items-center gap-2 text-secondary font-semibold hover:text-primary transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              Prefer to text? Message us at (629) 301-1813
+            </a>
+          </div>
+        </div><!-- /form-wrapper -->
+
+      </div><!-- /card -->
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     TRUST STRIP
+     ============================================================ -->
+<section class="bg-white border-y border-slate-100 py-12">
+  <div class="container mx-auto px-4 md:px-6">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-0 divide-y md:divide-y-0 md:divide-x divide-slate-200">
+
+      <div class="flex flex-col items-center text-center px-4 pt-8 md:pt-0 first:pt-0 reveal">
+        <span class="text-4xl lg:text-5xl font-extrabold text-secondary mb-2 tracking-tight">5-Star</span>
+        <span class="text-xl font-bold text-primary mb-1">Rated</span>
+        <span class="text-muted-foreground font-medium">In Smith County &amp; Beyond</span>
+      </div>
+
+      <div class="flex flex-col items-center text-center px-4 pt-8 md:pt-0 reveal">
+        <span class="text-4xl lg:text-5xl font-extrabold text-secondary mb-2 tracking-tight">100%</span>
+        <span class="text-xl font-bold text-primary mb-1">Satisfaction Focused</span>
+        <span class="text-muted-foreground font-medium">We don't leave until you're happy</span>
+      </div>
+
+      <div class="flex flex-col items-center text-center px-4 pt-8 md:pt-0 reveal">
+        <span class="text-4xl lg:text-5xl font-extrabold text-secondary mb-2 tracking-tight">Local</span>
+        <span class="text-xl font-bold text-primary mb-1">Locally Owned</span>
+        <span class="text-muted-foreground font-medium">Supporting our community</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     WHY CHOOSE US
+     ============================================================ -->
+<section class="py-20 bg-slate-50">
+  <div class="container mx-auto px-4 md:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+      <h2 class="text-3xl md:text-4xl font-extrabold text-secondary mb-4">Why Choose Rapid Wash?</h2>
+      <p class="text-lg text-muted-foreground">
+        We deliver reliable, professional results that speak for themselves. Here's why homeowners trust us with their biggest investment.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8 stagger">
+
+      <!-- Card 1 -->
+      <div class="why-card bg-white p-8 rounded-2xl shadow-sm border border-slate-100 reveal">
+        <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-6" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3 class="text-xl font-bold text-secondary mb-3">Professional-Grade Equipment</h3>
+        <p class="text-muted-foreground leading-relaxed">
+          We use commercial-grade pressure and soft washing systems that clean deeper and safer than store-bought units, protecting your investment.
+        </p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="why-card bg-white p-8 rounded-2xl shadow-sm border border-slate-100 reveal">
+        <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-6" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <h3 class="text-xl font-bold text-secondary mb-3">Local &amp; Trusted</h3>
+        <p class="text-muted-foreground leading-relaxed">
+          As a Smith County business, we treat our neighbors right. We show up when we say we will, and we stand by every job we complete.
+        </p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="why-card bg-white p-8 rounded-2xl shadow-sm border border-slate-100 reveal">
+        <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-6" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a10 10 0 0 1-10-10c0-4.42 3.58-8 8-8s8 3.58 8 8-3.58 10-8 10z"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <h3 class="text-xl font-bold text-secondary mb-3">Detailed &amp; Focused</h3>
+        <p class="text-muted-foreground leading-relaxed">
+          We don't just blast water. We assess the surface, choose the right pressure and cleaning solutions, and focus on the details that make a difference.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     SERVICES
+     ============================================================ -->
+<section id="services" class="py-24 bg-secondary relative overflow-hidden">
+  <!-- Dot pattern -->
+  <div class="absolute inset-0 opacity-5 pointer-events-none" aria-hidden="true"
+       style="background-image:radial-gradient(#fff 1px,transparent 1px);background-size:32px 32px;"></div>
+  <div class="absolute inset-0 bg-gradient-to-b from-transparent to-secondary/80 pointer-events-none" aria-hidden="true"></div>
+
+  <div class="container mx-auto px-4 md:px-6 relative z-10">
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <h2 class="text-3xl md:text-5xl font-extrabold text-white mb-6 reveal">Our Services</h2>
+      <p class="text-lg text-slate-300 reveal">Comprehensive exterior cleaning solutions tailored to your property's specific needs.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-16 max-w-5xl mx-auto stagger">
+      <!-- 8 service cards -->
+      <div class="service-card bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl p-6 flex items-center gap-4 reveal">
+        <div class="service-icon bg-primary p-2 rounded-full text-white shrink-0" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <span class="text-white font-semibold text-lg">Pressure Washing</span>
+      </div>
+
+      <div class="service-card bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl p-6 flex items-center gap-4 reveal">
+        <div class="service-icon bg-primary p-2 rounded-full text-white shrink-0" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <span class="text-white font-semibold text-lg">Soft Washing</span>
+      </div>
+
+      <div class="service-card bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl p-6 flex items-center gap-4 reveal">
+        <div class="service-icon bg-primary p-2 rounded-full text-white shrink-0" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <span class="text-white font-semibold text-lg">Window Cleaning</span>
+      </div>
+
+      <div class="service-card bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl p-6 flex items-center gap-4 reveal">
+        <div class="service-icon bg-primary p-2 rounded-full text-white shrink-0" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <span class="text-white font-semibold text-lg">Sidewalks</span>
+      </div>
+
+      <div class="service-card bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl p-6 flex items-center gap-4 reveal">
+        <div class="service-icon bg-primary p-2 rounded-full text-white shrink-0" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <span class="text-white font-semibold text-lg">Patios</span>
+      </div>
+
+      <div class="service-card bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl p-6 flex items-center gap-4 reveal">
+        <div class="service-icon bg-primary p-2 rounded-full text-white shrink-0" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <span class="text-white font-semibold text-lg">Fences</span>
+      </div>
+
+      <div class="service-card bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl p-6 flex items-center gap-4 reveal">
+        <div class="service-icon bg-primary p-2 rounded-full text-white shrink-0" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <span class="text-white font-semibold text-lg">Gutters</span>
+      </div>
+
+      <div class="service-card bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl p-6 flex items-center gap-4 reveal">
+        <div class="service-icon bg-primary p-2 rounded-full text-white shrink-0" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <span class="text-white font-semibold text-lg">Driveways</span>
+      </div>
+    </div>
+
+    <div class="text-center reveal">
+      <a href="#quote" class="inline-flex justify-center items-center bg-white text-secondary px-8 py-4 rounded-xl font-bold text-lg hover:bg-slate-100 transition-colors shadow-lg btn-lift">
+        Get a Quote for Your Project
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     PORTFOLIO — Before/After + Recent Projects
+     ============================================================ -->
+<section id="portfolio" class="py-24 bg-white">
+  <div class="container mx-auto px-4 md:px-6">
+
+    <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+      <h2 class="text-3xl md:text-5xl font-extrabold text-secondary mb-4">See The Difference</h2>
+      <p class="text-lg text-muted-foreground">Real results from homes and businesses in our community.</p>
+    </div>
+
+    <!-- Before/After pairs -->
+    <div class="grid lg:grid-cols-2 gap-12 mb-24">
+
+      <!-- Pair 1: Concrete & Driveway Restoration -->
+      <div class="flex flex-col gap-4 reveal">
+        <div class="grid grid-cols-2 gap-2 md:gap-4 rounded-2xl overflow-hidden shadow-lg bg-slate-100 p-2 md:p-4 border border-slate-100">
+          <div class="ba-image-wrap">
+            <img src="images/before-concrete.jpg" alt="Before concrete driveway restoration" loading="lazy" />
+            <div class="absolute top-3 left-3 bg-secondary/90 text-white px-3 py-1 rounded-md text-xs font-bold tracking-wider" aria-hidden="true">BEFORE</div>
+          </div>
+          <div class="ba-image-wrap">
+            <img src="images/after-concrete.jpg" alt="After concrete driveway restoration" loading="lazy" />
+            <div class="absolute top-3 right-3 bg-primary/90 text-white px-3 py-1 rounded-md text-xs font-bold tracking-wider" aria-hidden="true">AFTER</div>
+          </div>
+        </div>
+        <h3 class="text-xl font-bold text-center text-secondary mt-2">Concrete &amp; Driveway Restoration</h3>
+      </div>
+
+      <!-- Pair 2: Deck & Railing Cleaning (relabeled — BEFORE shows deck railings, AFTER shows cleaned result) -->
+      <div class="flex flex-col gap-4 reveal">
+        <div class="grid grid-cols-2 gap-2 md:gap-4 rounded-2xl overflow-hidden shadow-lg bg-slate-100 p-2 md:p-4 border border-slate-100">
+          <div class="ba-image-wrap">
+            <img src="images/before-deck.jpg" alt="Before deck and railing cleaning" loading="lazy" />
+            <div class="absolute top-3 left-3 bg-secondary/90 text-white px-3 py-1 rounded-md text-xs font-bold tracking-wider" aria-hidden="true">BEFORE</div>
+          </div>
+          <div class="ba-image-wrap">
+            <img src="images/after-deck.jpg" alt="After deck and railing cleaning" loading="lazy" />
+            <div class="absolute top-3 right-3 bg-primary/90 text-white px-3 py-1 rounded-md text-xs font-bold tracking-wider" aria-hidden="true">AFTER</div>
+          </div>
+        </div>
+        <h3 class="text-xl font-bold text-center text-secondary mt-2">Deck &amp; Railing Cleaning</h3>
+      </div>
+
+    </div><!-- /before-after pairs -->
+
+    <!-- Recent Projects grid -->
+    <div class="max-w-6xl mx-auto">
+      <h3 class="text-2xl font-bold text-secondary mb-8 text-center reveal">Recent Projects</h3>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 stagger">
+        <div class="project-thumb reveal">
+          <img src="images/project-1.jpg" alt="Recent pressure washing project — aerial view" loading="lazy" />
+        </div>
+        <div class="project-thumb reveal">
+          <img src="images/project-2.jpg" alt="Recent pressure washing project — driveway" loading="lazy" />
+        </div>
+        <div class="project-thumb reveal">
+          <img src="images/project-3.jpg" alt="Recent pressure washing project — residential property" loading="lazy" />
+        </div>
+        <div class="project-thumb reveal">
+          <img src="images/project-4.jpg" alt="Recent pressure washing project — exterior cleaning" loading="lazy" />
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============================================================
+     REVIEWS
+     ============================================================ -->
+<section id="reviews" class="py-24 bg-slate-50">
+  <div class="container mx-auto px-4 md:px-6">
+
+    <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+      <h2 class="text-3xl md:text-5xl font-extrabold text-secondary mb-8">What Our Neighbors Say</h2>
+      <div class="flex flex-col items-center gap-3">
+        <div class="flex items-center gap-4">
+          <span class="text-5xl font-black text-secondary tracking-tighter">5.0</span>
+          <div class="flex gap-1" aria-label="5 out of 5 stars">
+            <!-- 5 stars -->
+            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="#fbbf24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="#fbbf24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="#fbbf24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="#fbbf24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="#fbbf24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+        </div>
+        <p class="text-muted-foreground font-medium">Based on local customer reviews</p>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto stagger">
+
+      <!-- Review 1 -->
+      <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 reveal">
+        <div class="flex gap-1 mb-6" aria-label="5 stars">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#fbbf24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#fbbf24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#fbbf24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#fbbf24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#fbbf24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <blockquote class="text-secondary/80 text-lg leading-relaxed mb-8 italic">
+          "Rapid Wash completely transformed our driveway. They showed up on time, the pricing was exactly what they quoted, and the results were incredible. Highest recommendation!"
+        </blockquote>
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg bg-blue-100 text-blue-700" aria-hidden="true">MT</div>
+          <span class="font-bold text-secondary">Mark T.</span>
+        </div>
+      </div>
+
+      <!-- Review 2 -->
+      <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 reveal">
+        <div class="flex gap-1 mb-6" aria-label="5 stars">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#fbbf24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#fbbf24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#fbbf24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#fbbf24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#fbbf24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <blockquote class="text-secondary/80 text-lg leading-relaxed mb-8 italic">
+          "Had them soft wash the house before listing it for sale. They removed all the algae without any damage to the siding. The house looked 10 years newer. Absolutely worth it."
+        </blockquote>
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg bg-emerald-100 text-emerald-700" aria-hidden="true">SW</div>
+          <span class="font-bold text-secondary">Sarah W.</span>
+        </div>
+      </div>
+
+      <!-- Review 3 -->
+      <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 reveal">
+        <div class="flex gap-1 mb-6" aria-label="5 stars">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#fbbf24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#fbbf24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#fbbf24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#fbbf24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#fbbf24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <blockquote class="text-secondary/80 text-lg leading-relaxed mb-8 italic">
+          "They cleaned our gutters and patio in a single afternoon. Hard-working guys who didn't leave until everything was spotless. Will definitely call them again."
+        </blockquote>
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg bg-amber-100 text-amber-700" aria-hidden="true">JD</div>
+          <span class="font-bold text-secondary">James D.</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     BOTTOM CTA
+     ============================================================ -->
+<section class="py-20 bg-primary">
+  <div class="container mx-auto px-4 md:px-6">
+    <div class="text-center max-w-3xl mx-auto reveal-scale reveal">
+      <h2 class="text-3xl md:text-5xl font-extrabold text-white mb-6 leading-tight">
+        Ready to Transform Your Property?
+      </h2>
+      <p class="text-xl text-white/90 mb-10 font-medium">
+        Get your free quote today — fast, friendly, and local.
+      </p>
+      <div class="flex flex-col sm:flex-row justify-center gap-4">
+        <a href="#quote" class="inline-flex justify-center items-center bg-white text-primary px-8 py-4 rounded-xl font-bold text-lg hover:bg-slate-100 transition-colors shadow-lg btn-lift">
+          Get a Quote Now
+        </a>
+        <a href="tel:6293011813" class="inline-flex justify-center items-center bg-transparent text-white border-2 border-white/30 px-8 py-4 rounded-xl font-bold text-lg hover:bg-white/10 transition-colors">
+          Call (629) 301-1813
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="bg-secondary text-white pt-20 pb-8 border-t-4 border-primary">
+  <div class="container mx-auto px-4 md:px-6">
+    <div class="grid md:grid-cols-3 gap-12 md:gap-8 mb-16">
+
+      <!-- Col 1 -->
+      <div>
+        <img src="images/logo.png" alt="Rapid Wash" class="h-12 mb-6 brightness-0 invert opacity-90" />
+        <p class="text-slate-400 leading-relaxed max-w-sm">
+          Professional pressure washing serving Smith County, TN and surrounding areas. We restore your property's beauty safely and effectively.
+        </p>
+      </div>
+
+      <!-- Col 2 -->
+      <div>
+        <h4 class="text-lg font-bold mb-6 text-white">Contact Us</h4>
+        <div class="space-y-4 text-slate-300">
+          <a href="tel:6293011813" class="flex items-center gap-3 hover:text-primary transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-primary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 13.4 19.79 19.79 0 0 1 1.07 4.77a2 2 0 0 1 1.99-2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 10.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>(629) 301-1813</span>
+          </a>
+          <a href="mailto:rapidwashprosbros@gmail.com" class="flex items-center gap-3 hover:text-primary transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-primary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span>rapidwashprosbros@gmail.com</span>
+          </a>
+          <div class="flex items-start gap-3">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-primary shrink-0 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Smith County, TN &amp;<br />Surrounding Areas</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Col 3 -->
+      <div>
+        <h4 class="text-lg font-bold mb-6 text-white">Quick Links</h4>
+        <div class="flex flex-col space-y-3 text-slate-300">
+          <a href="#quote"     class="hover:text-primary transition-colors w-fit">Get a Free Quote</a>
+          <a href="#services"  class="hover:text-primary transition-colors w-fit">Our Services</a>
+          <a href="#portfolio" class="hover:text-primary transition-colors w-fit">Before &amp; After</a>
+          <a href="#reviews"   class="hover:text-primary transition-colors w-fit">Customer Reviews</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-slate-400 text-sm">
+      <p>&copy; <span id="footer-year"></span> Rapid Wash. All rights reserved.</p>
+      <p>Locally owned and operated in Tennessee.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

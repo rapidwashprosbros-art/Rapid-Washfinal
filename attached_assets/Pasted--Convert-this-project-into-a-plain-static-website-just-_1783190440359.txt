@@ -1,0 +1,15 @@
+
+Convert this project into a **plain static website** — just `index.html`, one CSS file, and one JS file (plus an `/images` folder). No React, no Vite, no Node build step, no backend/API/database. It needs to run by simply opening `index.html`, with zero build process, so I can deploy it directly to GitHub Pages.
+
+Specifically:
+
+1. **Strip the framework**: Take the content and design from `pages/home.tsx` and `components/QuoteForm.tsx` and rewrite them as semantic HTML. Replace Tailwind's build step with the Tailwind CDN script (`<script src="https://cdn.tailwindcss.com">`) or, if you prefer, compile the classes into a plain `styles.css` file — either is fine, but there must be no `npm run build` step required.
+2. **Remove all backend dependencies**: delete calls to `useCreateLead` / `@workspace/api-client-react` / the Express API / Drizzle DB. The quote form should submit with plain JavaScript, show a "Quote Request Sent!" success state on submit, and include a code comment showing where to plug in a free form backend like Formspree or EmailJS later.
+3. **Keep all existing content and images exactly as they are** — same copy, same sections (header, hero, quote form, trust strip, why-choose-us, services grid, before/after portfolio, reviews, bottom CTA, footer), same phone number (629) 301-1813 and email rapidwashprosbros@gmail.com.
+4. **Fix these current bugs while you're converting it**:
+   - In the "See The Difference" portfolio section, the two before/after image pairs are inconsistent in height/aspect ratio — make every before/after image the same fixed height and `object-fit: cover` so pairs line up evenly regardless of the original photo's dimensions.
+   - The "Recent Projects" 4-image grid should also enforce a consistent aspect ratio per image (they currently vary because the source photos are different sizes).
+   - Double check the before/after pair labeled "Long Driveway Cleaning" — the BEFORE image should actually correspond to the same location/project as the AFTER image (currently mismatched); replace with a correctly matched pair from the available photos, or relabel/re-pair them correctly.
+   - Make sure the mobile hamburger menu closes automatically after a link is tapped, and that the sticky header doesn't overlap section content when jumping to anchors (add `scroll-margin-top` to each section with an `id`).
+   - Re-test all image paths after the conversion so nothing 404s once it's a static site (Vite's `@assets` import aliases won't work anymore — use relative `images/filename.jpg` paths instead).
+5. **Output**: give me the final `index.html`, `styles.css` (if used), `script.js`, and an `images/` folder with all assets renamed to clear, simple filenames — structured so I can drag the whole folder straight into a GitHub repo and turn on GitHub Pages with zero extra configuration.
