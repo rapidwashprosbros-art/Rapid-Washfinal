@@ -1,10 +1,11 @@
-# [Project name]
+# Rapid Wash
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A single-page marketing and lead-capture website for Rapid Wash, a professional pressure washing company in Smith County, TN.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
+- `pnpm --filter @workspace/rapid-wash run dev` — run the frontend (Vite, port assigned by workflow)
+- `pnpm --filter @workspace/api-server run dev` — run the API server (port 8080)
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
@@ -14,23 +15,38 @@ _Replace the heading above with the project's name, and this line with one sente
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
+- Frontend: React + Vite, Tailwind CSS, Framer Motion, react-hook-form
 - API: Express 5
 - DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
+- Validation: Zod, drizzle-zod
 - API codegen: Orval (from OpenAPI spec)
 - Build: esbuild (CJS bundle)
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/rapid-wash/` — React single-page landing site
+  - `src/pages/LandingPage.tsx` — main page assembling all sections
+  - `src/components/sections/` — individual section components (Header, Hero, QuoteForm, etc.)
+  - `src/index.css` — brand theme variables (Outfit font, navy/blue palette)
+- `artifacts/api-server/src/routes/leads.ts` — POST /api/leads and GET /api/leads
+- `lib/db/src/schema/leads.ts` — leads table schema
+- `lib/api-spec/openapi.yaml` — API contract (source of truth)
+- `attached_assets/` — logo, project photos, brand assets
+
+## Brand
+
+- Font: Outfit (Google Fonts)
+- Primary: hsl(199 89% 48%) — bright sky blue
+- Secondary: hsl(222 47% 11%) — dark navy
+- Phone: (629) 301-1813 | Email: rapidwashprosbros@gmail.com
+- Service area: Smith County, TN & Surrounding Areas
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
-
-## Product
-
-_Describe the high-level user-facing capabilities of this app once they exist._
+- Single-page app with anchor-linked sections (no client-side routing beyond `/`)
+- Lead form POSTs to `/api/leads` and stores in PostgreSQL; success state replaces form with confirmation
+- All brand images imported via `@assets` Vite alias pointing to `attached_assets/`
+- Framer Motion scroll-triggered animations (useInView, once: true) for each section
 
 ## User preferences
 
@@ -38,7 +54,9 @@ _Populate as you build — explicit user instructions worth remembering across s
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- `@assets` alias in vite.config.ts points to `../../attached_assets` — use it for all image imports
+- Do not use deep imports from `@workspace/api-client-react/src/generated/...` — use the barrel `@workspace/api-client-react`
+- `zod` must be in `dependencies` of `api-server` (not just devDependencies) for esbuild bundling
 
 ## Pointers
 

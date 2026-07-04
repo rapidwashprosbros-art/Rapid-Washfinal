@@ -1,0 +1,42 @@
+Brand & theme
+Font: "Outfit" (sans-serif) throughout.
+Color system via CSS variables (HSL), light mode only needed:
+--background: 210 40% 98%, --foreground: 222 47% 11%
+--primary: 199 89% 48% (a bright sky blue), --primary-foreground: 0 0% 100%
+--secondary: 222 47% 11% (a very dark navy), --secondary-foreground: 210 40% 98%
+--radius: 0.5rem
+Company logo image in the header/footer, phone number (629) 301-1813, contact email [rapidwashprosbros@gmail.com](mailto:rapidwashprosbros@gmail.com).
+Page structure (single page, anchor-linked sections)
+1. Sticky header — logo on left; center nav links "Services", "Our Work", "Reviews" (anchor scroll to #services, #portfolio, #reviews); right side shows phone number with a phone icon and a rounded "Get a Quote" button that smooth-scrolls to the quote form. Include a hamburger menu that toggles a mobile dropdown with the same links plus a full-width "Get a Free Quote" button.
+
+2. Hero section (two-column, staggered fade-up animation on load):
+
+Left: a small pill badge "Serving Smith County, TN & Surrounding Areas" (map-pin icon), a large headline "Restore Your Property's Curb Appeal" (the last two words in a blue gradient text), a supporting paragraph about professional residential/commercial pressure washing, two CTA buttons ("Get My Free Quote" that scrolls to the form, and "Text With My Number" linking to sms:6293011813), and a row of 5 overlapping small circular star-icon avatars with the caption "Trusted by local homeowners".
+Right: a large photo of a technician cleaning a roof/gutters, rotated soft glow behind it, and a floating white card overlapping the bottom-left corner reading "100% Guaranteed / Satisfaction Focused" with a green checkmark icon.
+3. Quote form section (dark navy background, id="quote"): a white card containing a lead-capture form titled "Get Your Quote Fast" with fields — Full Name*, Phone Number*, Email, Service Needed* (dropdown: Pressure Washing, Soft Washing, Window Cleaning, Sidewalks, Patios, Fences, Gutters), Property Address, Additional Details (textarea) — and a full-width submit button "Get My Free Quote". On success, replace the form with a confirmation message and a "Send Another Request" reset button. Below the button, a note: "Prefer to text? Message us instantly at (629) 301-1813" (sms link). Wire this to a backend/API (or just local state) that stores submitted leads.
+
+4. Trust strip (white background, 3 columns divided by borders): "5-Star / 5-Star Rated / In Smith County & Beyond", "100% / Satisfaction Focused / We don't leave until you're happy", "Local / Locally Owned / Supporting our community".
+
+5. "Why Choose Rapid Wash?" section (light gray background, 3 cards): Professional-Grade Equipment (shield icon), Local & Trusted (map-pin icon), Detailed & Focused (droplet icon) — each with a short paragraph.
+
+6. Services section (id="services", dark navy background with a faint textured/overlay background image): heading "Our Services", then a responsive grid of 8 pill/cards each with a checkmark icon and label: Pressure Washing, Soft Washing, Window Cleaning, Sidewalks, Patios, Fences, Gutters, Driveways. Ends with a white CTA button "Get a Quote for Your Project".
+
+7. Portfolio / Before & After section (id="portfolio", white background): heading "See The Difference". Two large before/after image pairs side by side (labeled "BEFORE" in a dark badge and "AFTER" in a blue badge) for "Concrete & Driveway Restoration" and "Deck & Wood Cleaning". Below that, a "Recent Projects" heading with a 4-image grid of additional clean patio/driveway/exterior photos.
+
+8. Reviews section (id="reviews", light gray background): heading "What Our Neighbors Say", a large "5.0" rating with 5 filled yellow stars and "Based on local customer reviews". Below, 3 testimonial cards each with a colored circular initial avatar, name, 5-star row, and a quote:
+
+Mark T. — praises driveway cleaning, punctuality, and accurate pricing.
+Sarah W. — praises soft washing the house before selling, removing algae without damage.
+James D. — praises cleaning gutters and patio in one afternoon, hard work and cleanup.
+9. Bottom CTA (solid blue background): "Ready to Transform Your Property?" with a supporting line, and two buttons: white "Get a Quote Now" (scrolls to form) and outlined "Call (629) 301-1813" (tel: link).
+
+10. Footer (dark navy, white text, 3 columns): logo + short tagline about serving Smith County; "Contact Us" with phone, email, and service-area address; "Quick Links" (Get a Free Quote, Our Services, Before & After Gallery, Customer Reviews). Bottom bar with copyright and "Locally owned and operated in Tennessee."
+
+Interaction details
+All internal nav links and quote CTAs smooth-scroll to the #quote form.
+Use Framer Motion fadeInUp + staggered container variants for hero content entering on load, and a slide-in from the right for the hero image.
+Mobile-responsive throughout (stacked layout, hamburger nav, 2-column image grids collapsing appropriately).
+Assets needed
+Company logo (used normal on white header/light background, inverted to white in the dark footer).
+One hero photo of a technician performing roof/gutter cleaning.
+Three before/after photo pairs (concrete driveway, and deck) and four extra "recent project" photos (clean patios, walkway, driveway).
